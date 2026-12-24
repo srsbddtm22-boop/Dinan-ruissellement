@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Documentation — Ruissellement22</title>
+<meta name="description" content="Documentation de Ruissellement22 : ce que montre la carte, comment s’en servir, la méthode de calcul, les limites et les sources.">
+<style>
+:root{--ink:#15263e;--sub:#5b6b80;--blue:#125fee;--wash:#edf4ff;--line:#e3e9f1;--bg:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+header .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--blue)}.brand img{width:30px;height:30px}
+.demo{font-size:12px;font-weight:700;color:#7a5a00;background:#fff3c4;border:1px solid #f0d77a;border-radius:20px;padding:2px 10px}
+header nav{margin-left:auto}header nav a{color:var(--blue);font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+main.wrap{padding:40px 22px 60px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.6px;margin:0 0 12px}
+.lead{font-size:19px;color:var(--sub);margin:0 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 18px}
+.card label{display:block;font-weight:700;margin:0 0 6px}
+.card input{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:1px solid #c9d4e3;border-radius:10px;margin:0 0 16px}
+.msg{background:var(--wash);border-radius:12px;padding:16px 18px;font-size:18px;margin:0 0 14px;overflow-wrap:anywhere}
+button.copy{font:inherit;font-weight:700;font-size:18px;color:#fff;background:var(--blue);border:0;border-radius:12px;padding:13px 22px;cursor:pointer;width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;color:var(--sub);counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;align-items:center;justify-content:center;margin:0 0 6px}
+.steps b{display:block;color:var(--ink);font-size:16px}
+.note{font-size:15px;color:var(--sub)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin:26px 0 0}
+summary{cursor:pointer;font-weight:700}
+#ia h2{font-size:20px;margin:18px 0 8px}#ia h3{font-size:16px;margin:16px 0 6px}
+#ia p,#ia li{font-size:15px}#ia ol,#ia ul{padding-left:22px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+code{overflow-wrap:anywhere;background:var(--wash);padding:1px 5px;border-radius:5px}
+pre{background:#14202b;color:#e8eef6;padding:12px 14px;border-radius:10px;overflow-x:auto}
+pre code{overflow-wrap:normal;background:none;color:inherit;padding:0}
+@media(max-width:640px){header .wrap{gap:8px;padding:0 14px}.brand{font-size:18px;gap:7px}.brand img{width:26px;height:26px}.long{display:none}.demo{font-size:11px;padding:1px 8px}h1{font-size:27px}.steps{grid-template-columns:1fr}.card{padding:18px}}
+main h2{font-size:25px;letter-spacing:-.4px;margin:44px 0 10px;scroll-margin-top:16px}main h3{font-size:18px;margin:24px 0 4px}
+main p,main li{font-size:16.5px}main .lead{font-size:19px}main ul,main ol{padding-left:22px}main li{margin:5px 0}main a{color:var(--blue)}
+figure{margin:18px 0 26px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}figure.tel img{width:260px}
+figcaption{font-size:14.5px;color:var(--sub);margin-top:7px}
+.toc{columns:2;list-style:none;padding:0!important;margin:0}.toc li{margin:0 0 6px}
+@media(max-width:640px){.toc{columns:1}main h2{font-size:22px}}
+@media(max-width:370px){.brand{font-size:16px}header .wrap{padding:0 10px;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Ruissellement<b>22</b></span></a><span class="demo">Démonstrateur</span>
+  <nav><a href="./">← <span class="long">Voir le </span>site</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Documentation</h1>
+<p class="lead">Ce que montre Ruissellement22, comment s’en servir et comment c’est calculé. Les images et les chiffres sont ceux de Saint-Brieuc, sur toute la commune. Les images montrent toutes la même averse : 22 mm en une heure, sol moyen.</p>
+<div class="card"><ul class="toc"><li><a href="#montre">Ce que montre le site</a></li><li><a href="#pluie">Choisir la pluie</a></li><li><a href="#rue">Chercher une rue</a></li><li><a href="#travaux">Désimperméabiliser</a></li><li><a href="#compare">Comparer avant et après</a></li><li><a href="#3d">Vue 3D</a></li><li><a href="#profil">Profil de rue</a></li><li><a href="#methode">Méthode de calcul</a></li><li><a href="#ville">Faire la carte d’une autre ville</a></li><li><a href="#limites">Limites</a></li><li><a href="#sources">Sources des données</a></li><li><a href="#avis">Donner son avis</a></li><li><a href="#licence">Code source et licence libre</a></li></ul></div>
+
+<h2 id="montre">Ce que montre le site</h2>
+<p>Le site montre où l’eau de pluie ruisselle et s’accumule en ville selon la pluie, l’état des sols, la capacité des égouts et d’éventuels travaux qui rendent le sol perméable. Le sujet n’est pas le débordement des rivières, mais l’eau que les toits, les routes et les sols absorbent mal.</p>
+<figure><a href="doc/1-vue-ensemble.jpg"><img src="doc/1-vue-ensemble.jpg" width="1800" height="1131" loading="lazy" alt="Vue d’ensemble de la carte"></a><figcaption>Toute la commune, averse de 22 mm en 1 h, avant travaux. À l’ouverture, la page montre plutôt la pluie prévue sur 24 h : par temps sec, la carte est donc sans eau.</figcaption></figure>
+<p>Le site fonctionne aussi sur téléphone.</p>
+<figure class="tel"><a href="doc/6-telephone.jpg"><img src="doc/6-telephone.jpg" width="780" height="1688" loading="lazy" alt="La page sur un téléphone"></a><figcaption>La même page sur un téléphone.</figcaption></figure>
+
+<h2 id="pluie">Choisir la pluie</h2>
+<ul><li><b>Prévision</b> : la pluie prévue par Météo-France sur 24 ou 48 heures à partir de maintenant. Les jours concernés sont écrits, et un point vert indique que la prévision est à jour, avec l’heure de la vérification.</li><li><b>Averse type</b> : une quantité de pluie au choix, en 1, 3 ou 24 heures.</li><li><b>Orage mesuré</b> : une forte pluie réellement tombée par le passé.</li></ul>
+<p>On règle aussi l’état des sols, de sec à détrempé, et ce que les égouts peuvent avaler. On choisit enfin la zone à compter : toute la commune ou un quartier.</p>
+<figure><a href="doc/2-centre-ville.jpg"><img src="doc/2-centre-ville.jpg" width="1800" height="1131" loading="lazy" alt="Carte du centre-ville"></a><figcaption>Le centre-ville sous la même averse.</figcaption></figure>
+
+<h2 id="rue">Chercher une rue</h2>
+<p>Tapez le nom d’une rue : la carte s’y place. Les points rouges signalent un bâtiment avec 20 cm d’eau ou plus contre un mur.</p>
+<figure><a href="doc/3-rue-zoom.jpg"><img src="doc/3-rue-zoom.jpg" width="1800" height="1042" loading="lazy" alt="Une rue vue de près"></a><figcaption>Averse de 22 mm en 1 h, sol moyen, avant travaux.</figcaption></figure>
+
+<h2 id="travaux">Désimperméabiliser</h2>
+<p>Les curseurs règlent la part des surfaces rendues perméables : cours d’école, parkings, places, et les autres cours, parkings et allées. La carte « Surfaces imperméables » montre en vert ce qui le deviendrait.</p>
+<figure><a href="doc/4-surfaces-apres-travaux.jpg"><img src="doc/4-surfaces-apres-travaux.jpg" width="1800" height="1042" loading="lazy" alt="Surfaces imperméables après travaux"></a><figcaption>Cours d’école, parkings et places transformés à 30 %, autres cours, parkings et allées à 50 %.</figcaption></figure>
+
+<h2 id="compare">Comparer avant et après</h2>
+<p>Le bouton « Comparer avant et après » donne les mètres de rue inondés, les bâtiments touchés, l’eau qui ruisselle et l’eau envoyée aux égouts, pour la même pluie.</p>
+<figure><a href="doc/5-avant-apres.jpg"><img src="doc/5-avant-apres.jpg" width="1800" height="1131" loading="lazy" alt="Tableau avant et après travaux"></a><figcaption>Averse de 22 mm en 1 h, sol moyen, autres cours, parkings et allées transformés à 50 %.</figcaption></figure>
+<p>Dans cet exemple, le centre-ville passe d’environ 390 m à 270 m de rues sous plus de 10 cm d’eau, et environ 42 000 m³ de ruissellement sont évités sur la commune. Les travaux sur les seuls sites repérés changent peu la hauteur d’eau : l’effet vient du nombre de surfaces traitées.</p>
+
+<h2 id="3d">Vue 3D</h2>
+<p>Le bouton « Vue 3D » montre le quartier en relief, avec les bâtiments à leur hauteur réelle et l’eau posée sur le terrain. On tourne, on zoome, on survole le sol pour lire la hauteur d’eau. Le relief est à l’échelle réelle ; on peut l’accentuer (×2, ×3) pour mieux voir les pentes.</p>
+<figure><a href="doc/7-vue-3d.jpg"><img src="doc/7-vue-3d.jpg" width="1800" height="1125" loading="lazy" alt="Vue 3D du centre-ville"></a><figcaption>Le centre-ville en 3D, sous la même averse.</figcaption></figure>
+
+<h2 id="profil">Profil de rue</h2>
+<p>Un clic sur une rue affiche sa pente et la hauteur d’eau tout du long, du point le plus haut au plus bas. Après travaux, la situation d’avant est rappelée en pointillés.</p>
+<figure><a href="doc/8-profil-de-rue.jpg"><img src="doc/8-profil-de-rue.jpg" width="1800" height="1125" loading="lazy" alt="Profil d’une rue"></a><figcaption>Averse de 22 mm en 1 h, sol moyen, après travaux (autres cours, parkings et allées à 50 %).</figcaption></figure>
+
+<h2 id="methode">Méthode de calcul</h2>
+<h3>1. La pluie, heure par heure</h3>
+<p>Les averses types et leur fréquence viennent des pluies mesurées à la station Météo-France de Saint-Brieuc–Trémuson depuis 1993. La prévision vient des modèles de Météo-France ; elle est rechargée à l’ouverture de la page, puis toutes les heures. Le site en garde aussi une copie de secours, mise à jour chaque jour entre 5 h et 7 h, après les calculs de la nuit, puis dans la journée. Si aucune prévision récente n’est disponible, la page le dit et n’affiche pas de résultat.</p>
+<h3>2. Ce qui ruisselle</h3>
+<p>Les photos aériennes de l’IGN, avec ses bâtiments et ses routes, classent le sol : imperméable (45 % de la commune), végétation (49 %), sol nu (6 %). Les surfaces imperméables rendent toute la pluie sauf 1,5 mm. La végétation et le sol nu en gardent une part qui dépend de l’état du sol, selon une méthode courante en hydrologie (les « numéros de courbe »). En zone bâtie, la capacité des égouts est retirée heure par heure.</p>
+<h3>3. Où l’eau coule</h3>
+<p>Le calcul va 1 km plus loin que les limites de la commune, pour compter l’eau qui arrive des communes voisines ; la carte et les chiffres s’arrêtent à la commune. L’eau suit la plus forte pente sur le relief de l’IGN, au pas de 2 m, et les bâtiments lui font obstacle. La quantité d’eau, la pente et la largeur d’écoulement donnent la hauteur. Les vallons qui reçoivent l’eau de plus de 1 km² sont écartés : ce sont des cours d’eau.</p>
+<h3>4. Où l’eau s’arrête</h3>
+<p>Les 2 900 creux du relief se remplissent, puis débordent vers l’aval. Les 15 creux de plus de 2,5 m (remblais de la voie ferrée et de la N12, carrière) sont ignorés.</p>
+<h3>5. Les surfaces à désimperméabiliser</h3>
+<p>42 cours d’école, parkings et places sont repérés dans les données de l’IGN, soit 15 ha imperméables. Les autres cours, parkings, allées et terrasses des zones bâties couvrent 397 ha. La part transformée absorbe ensuite la pluie comme un jardin.</p>
+
+<h2 id="ville">Faire la carte d’une autre ville</h2>
+<p>Pas besoin de savoir programmer : un assistant IA fait le travail. Copiez le message préparé sur la <a href="procedure.html">page de procédure</a>, avec le nom de votre ville, et donnez-le à un assistant capable de lancer des programmes sur un ordinateur, par exemple :</p>
+<ul><li><b>Mistral</b> : Mistral Vibe ;</li><li><b>Claude</b> : Claude Code ou l’application Claude pour ordinateur ;</li><li><b>ChatGPT</b> : Codex.</li></ul>
+<p>Une simple discussion dans un navigateur ne suffit pas.</p>
+
+<h2 id="limites">Limites</h2>
+<ul><li>C’est un démonstrateur : il donne des ordres de grandeur, pas encore comparés à des inondations observées. Ce n’est pas une carte officielle : le plan de prévention des risques fait foi.</li>
+<li>Les égouts sont représentés par une capacité moyenne, pas par le réseau réel.</li>
+<li>Les bordures de trottoir, les grilles d’égout et les murets ne sont pas pris en compte.</li>
+<li>Une ombre ou un arbre au-dessus d’un parking peut tromper la lecture des photos.</li>
+<li>Toute la surface en amont est supposée donner son eau en même temps.</li>
+<li>L’état des sols « Au 18 déc. » est celui calculé sur le bassin voisin de l’Urne au 18 décembre 2026. Il ne se met pas à jour seul.</li>
+<li>La faisabilité des travaux (sols, réseaux enterrés, usages, propriété) reste à vérifier sur place.</li></ul>
+
+<h2 id="sources">Sources des données</h2>
+<ul><li>IGN : relief (RGE ALTI), photos aériennes (BD ORTHO), bâtiments, routes et équipements (BD TOPO), licence ouverte Etalab 2.0.</li>
+<li>Météo-France : pluies mesurées heure par heure, licence ouverte Etalab 2.0.</li>
+<li>Open-Meteo : prévisions des modèles Météo-France, CC BY 4.0.</li>
+<li>geo.api.gouv.fr : noms des communes.</li></ul>
+
+<h2 id="avis">Donner son avis</h2>
+<p>Le bouton « Avis », en haut de la carte, sert à signaler une erreur, une idée ou un point difficile à comprendre. <a href="./#avis">Donner mon avis</a>.</p>
+<ul><li>Les avis sont relus chaque semaine avec l’aide d’une IA, qui en tire des propositions d’amélioration. Une personne les valide avant toute mise en ligne.</li>
+<li>L’avis est anonyme : le site ne garde ni nom, ni adresse, ni cookie. Il enregistre votre réponse, votre message, la date, la taille de l’écran et, si vous le laissez coché, les réglages affichés.</li>
+<li>Les avis sont gardés dans un espace privé, chez l’hébergeur du site (Vercel, stockage à Paris), et effacés après 12 mois.</li></ul>
+
+<h2 id="licence">Code source et licence libre</h2>
+<p>Tout le code est public : <a href="https://github.com/p-philippe/ruissellement22-code">voir le code source sur GitHub</a> ou <a href="https://github.com/p-philippe/ruissellement22-code/archive/refs/heads/main.zip">télécharger la dernière version</a> (fichier zip, sans compte à créer).</p>
+<p>Ruissellement22 est un logiciel libre, sous <a href="licence.txt">Licence publique de l’Union européenne (EUPL), version 1.2</a> ou ultérieure. Copyright © 2026 p-philippe et contributeurs.</p>
+<ul><li>Vous pouvez l’utiliser, le copier, le modifier et le redistribuer gratuitement, pour tout usage.</li>
+<li>Si vous diffusez ou mettez en ligne une version modifiée, vous signalez vos changements et vous la publiez sous la même licence, ou une licence compatible.</li>
+<li>Il est fourni sans garantie.</li>
+<li>Les données calculées sont sous licence ouverte Etalab 2.0. La police et la vue 3D gardent <a href="licences-tiers.txt">leurs propres licences libres</a>.</li></ul>
+
+</main>
+</body>
+</html>

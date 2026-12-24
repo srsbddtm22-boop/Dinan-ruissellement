@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Faire ce site pour votre ville — Ruissellement22</title>
+<meta name="description" content="Pour obtenir la carte Ruissellement22 de votre ville : copiez ce lien dans votre assistant IA en lui donnant le nom de la ville. Cette page contient aussi les instructions que l'assistant suit.">
+<style>
+:root{--ink:#15263e;--sub:#5b6b80;--blue:#125fee;--wash:#edf4ff;--line:#e3e9f1;--bg:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+header .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--blue)}.brand img{width:30px;height:30px}
+.demo{font-size:12px;font-weight:700;color:#7a5a00;background:#fff3c4;border:1px solid #f0d77a;border-radius:20px;padding:2px 10px}
+header nav{margin-left:auto}header nav a{color:var(--blue);font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+main.wrap{padding:40px 22px 60px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.6px;margin:0 0 12px}
+.lead{font-size:19px;color:var(--sub);margin:0 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 18px}
+.card label{display:block;font-weight:700;margin:0 0 6px}
+.card input{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:1px solid #c9d4e3;border-radius:10px;margin:0 0 16px}
+.msg{background:var(--wash);border-radius:12px;padding:16px 18px;font-size:18px;margin:0 0 14px;overflow-wrap:anywhere}
+button.copy{font:inherit;font-weight:700;font-size:18px;color:#fff;background:var(--blue);border:0;border-radius:12px;padding:13px 22px;cursor:pointer;width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;color:var(--sub);counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;align-items:center;justify-content:center;margin:0 0 6px}
+.steps b{display:block;color:var(--ink);font-size:16px}
+.note{font-size:15px;color:var(--sub)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin:26px 0 0}
+summary{cursor:pointer;font-weight:700}
+#ia h2{font-size:20px;margin:18px 0 8px}#ia h3{font-size:16px;margin:16px 0 6px}
+#ia p,#ia li{font-size:15px}#ia ol,#ia ul{padding-left:22px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+code{overflow-wrap:anywhere;background:var(--wash);padding:1px 5px;border-radius:5px}
+pre{background:#14202b;color:#e8eef6;padding:12px 14px;border-radius:10px;overflow-x:auto}
+pre code{overflow-wrap:normal;background:none;color:inherit;padding:0}
+@media(max-width:640px){header .wrap{gap:8px;padding:0 14px}.brand{font-size:18px;gap:7px}.brand img{width:26px;height:26px}.long{display:none}.demo{font-size:11px;padding:1px 8px}h1{font-size:27px}.steps{grid-template-columns:1fr}.card{padding:18px}}
+@media(max-width:370px){.brand{font-size:16px}header .wrap{padding:0 10px;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Ruissellement<b>22</b></span></a><span class="demo">Démonstrateur</span>
+  <nav><a href="./">← <span class="long">Voir le </span>site</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>La même carte pour votre ville</h1>
+  <p class="lead">Votre assistant IA fait tout le travail. Vous lui donnez seulement ce lien et le nom de la ville.</p>
+
+  <div class="card">
+    <label for="ville">Votre ville</label>
+    <input id="ville" type="text" placeholder="ex. Vannes" autocomplete="off">
+    <div class="msg" id="msg">Fais le site Ruissellement22 de <b>ma ville</b> en suivant https://ruissellement22.vercel.app/procedure.html</div>
+    <button class="copy" id="copy" type="button">Copier le message</button>
+    <ul class="steps">
+      <li><b>Copiez le message</b>avec le nom de votre ville.</li>
+      <li><b>Collez-le dans votre IA</b>par exemple Mistral Vibe, Claude ou Codex (ChatGPT).</li>
+      <li><b>Regardez votre carte</b>prête en 5 à 20 minutes ; l’assistant peut aussi la mettre en ligne.</li>
+    </ul>
+  </div>
+  <p class="note">L’assistant doit pouvoir lancer des programmes sur un ordinateur (par exemple Mistral Vibe, Claude Code, l’application Claude pour ordinateur ou Codex, de ChatGPT). Une simple discussion dans un navigateur ne suffit pas : l’assistant vous le dira. Le résultat est un démonstrateur : des ordres de grandeur, qui ne remplacent pas le plan de prévention des risques.</p>
+
+  <details id="ia" open>
+    <summary>Instructions pour l’assistant IA</summary>
+
+    <h2>Mission</h2>
+    <p>La personne qui t’envoie ce lien veut la carte Ruissellement22 de sa ville : la même page que <a href="https://ruissellement22.vercel.app">ruissellement22.vercel.app</a> (Saint-Brieuc), calculée pour sa ville à partir de données publiques (IGN, Météo-France). Elle n’est pas informaticienne : fais tout toi-même, parle-lui en mots simples, sans commande ni jargon, et ne lui demande que ce qui est indispensable.</p>
+
+    <h3>Ce que tu dois pouvoir faire</h3>
+    <p>Lancer des commandes sur un ordinateur relié à internet (Python 3.10 ou plus récent, 3 Go de disque, 8 Go de mémoire pour une commune entière, 4 Go pour un carré de 3 km). Si tu ne le peux pas, dis-le simplement à la personne et propose-lui d’ouvrir un assistant qui le peut (par exemple Mistral Vibe, Claude Code, l’application Claude pour ordinateur ou Codex, de ChatGPT) ; n’invente pas de résultat.</p>
+
+    <h3>Étapes</h3>
+    <ol>
+      <li><b>Comprendre la demande.</b> Ville (obligatoire). Par défaut, toute la commune : <code>--entiere</code>. Si elle fait plus de 10 km de côté (le programme le dit), un carré autour de la mairie, 6 km au plus : <code>--taille 6</code> ; un quartier ou une adresse précise : <code>--adresse</code> avec 1 à 2 km. Si plusieurs communes portent ce nom, prends la plus peuplée et dis laquelle, ou demande le département.</li>
+      <li><b>Récupérer le calcul</b> dans un dossier de travail :
+<pre><code>git clone https://github.com/p-philippe/ruissellement22-code.git
+cd ruissellement22-code
+python -m pip install -r requirements.txt</code></pre>
+        Sans git : télécharger <code>https://github.com/p-philippe/ruissellement22-code/archive/refs/heads/main.zip</code> et le décompresser. Utilise <code>python3</code> si <code>python</code> n’existe pas ; un environnement virtuel convient.</li>
+      <li><b>Lancer le calcul</b> (5 à 20 minutes selon la taille ; il affiche son avancement) :
+<pre><code>python chaine/lancer.py --commune "Vannes" --entiere</code></pre>
+        Options utiles : <code>--departement 56</code> (homonymes), <code>--adresse "place du Martray, Saint-Brieuc"</code>, <code>--gps 48.578,-3.829</code>, <code>--largeur 4 --hauteur 3</code>, <code>--nom "Vannes centre"</code>, <code>--secteur "Port" 47.651,-2.756</code> (carré de 1 km compté à part). Le site est écrit dans <code>sites/&lt;ville&gt;/</code>.</li>
+      <li><b>En cas d’arrêt</b> (service de l’IGN ou de Météo-France momentanément indisponible, coupure réseau) : le message donne la commande pour reprendre, par exemple <code>python chaine/lancer.py perimetres/vannes.json --depuis 8</code>. Attends une minute et relance. Si un périmètre du même nom existe déjà, ajoute <code>--remplacer</code> ou un autre <code>--nom</code>.</li>
+      <li><b>Montrer le résultat</b> : <code>python -m http.server -d sites/vannes 8000</code>, puis ouvre <code>http://localhost:8000</code> dans le navigateur de la personne (ou montre une capture d’écran). Explique en deux ou trois phrases ce qu’on y voit : on choisit une pluie, la carte montre la hauteur d’eau dans chaque rue, et ce que changerait la désimperméabilisation des cours d’école, parkings et places.</li>
+      <li><b>Proposer de le mettre en ligne</b>, sans le faire sans son accord : le dossier <code>sites/&lt;ville&gt;/</code> est un site complet sans serveur. Le plus simple : <code>npx vercel deploy sites/vannes --prod</code> (compte Vercel gratuit, la personne se connecte quand c’est demandé) ou Netlify (glisser le dossier sur app.netlify.com/drop). Donne-lui le lien obtenu.</li>
+    </ol>
+
+    <h3>Réglages facultatifs</h3>
+    <p>Tout ce qui est propre au lieu est dans <code>perimetres/&lt;ville&gt;.json</code> : <code>nom</code>, <code>secteurs</code>, <code>poste</code> et <code>poste_nom</code> (poste Météo-France, choisi d’office), <code>exutoire</code> (où rejoint l’eau, en toutes lettres), <code>creux_ignores</code>, <code>sol_aujourdhui</code> (<code>{"valeur": 0 à 1, "date": "2026-12-18", "origine": "…"}</code>). Après modification : <code>python chaine/lancer.py perimetres/vannes.json --depuis 10</code>. Détails : <code>docs/procedure.md</code> et <code>docs/methode.md</code> du dépôt.</p>
+
+    <h3>Licence</h3>
+    <p>Le programme est libre, sous licence EUPL 1.2 : garde les mentions de licence et d’auteur. Si tu le modifies et que le résultat est mis en ligne, signale les changements et publie-les sous la même licence.</p>
+
+    <h3>Limites à dire si on te le demande</h3>
+    <ul>
+      <li>France métropolitaine seulement ; commune entière jusqu’à 10 km de côté, ou carré de 1 à 6 km.</li>
+      <li>Démonstrateur : ordres de grandeur, pas encore comparés à des inondations observées ; il ne remplace ni le plan de prévention des risques ni une étude des réseaux. Les débordements de rivières ne sont pas traités.</li>
+      <li>Sources (déjà citées sur la page) : IGN, Météo-France (licence ouverte Etalab 2.0), prévision via Open-Meteo (CC BY 4.0).</li>
+    </ul>
+  </details>
+</main>
+<script>
+const v=document.getElementById('ville'),m=document.getElementById('msg'),b=document.getElementById('copy');
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const texte=()=>`Fais le site Ruissellement22 de ${v.value.trim()||'ma ville'} en suivant https://ruissellement22.vercel.app/procedure.html`;
+v.addEventListener('input',()=>{m.innerHTML=`Fais le site Ruissellement22 de <b>${esc(v.value.trim()||'ma ville')}</b> en suivant https://ruissellement22.vercel.app/procedure.html`});
+b.onclick=async()=>{try{await navigator.clipboard.writeText(texte());b.textContent='Copié ! Collez-le dans votre IA';setTimeout(()=>b.textContent='Copier le message',2500)}catch(e){}};
+</script>
+</body>
+</html>
